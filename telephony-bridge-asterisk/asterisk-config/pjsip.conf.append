@@ -1,0 +1,27 @@
+; Append to /etc/asterisk/pjsip.conf (deploy.sh does this for you).
+; CUCM at 172.25.162.15, Asterisk reachable at Tailscale IP 100.87.129.103:5060
+
+[transport-udp]
+type=transport
+protocol=udp
+bind=0.0.0.0:5060
+
+[cucm-trunk]
+type=endpoint
+transport=transport-udp
+context=from-cucm-trunk
+disallow=all
+allow=ulaw
+allow=alaw
+aors=cucm-trunk
+identify_by=ip
+direct_media=no
+
+[cucm-trunk]
+type=identify
+endpoint=cucm-trunk
+match=172.25.162.15
+
+[cucm-trunk]
+type=aor
+contact=sip:172.25.162.15:5060

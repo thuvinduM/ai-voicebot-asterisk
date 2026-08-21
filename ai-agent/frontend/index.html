@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bilingual Bank Voice Agent</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0b1020;
+      color: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: radial-gradient(circle at top left, #243b5a 0, #050814 60%);
+      border-radius: 18px;
+      padding: 24px 28px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+      width: 420px;
+      max-width: 90vw;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    h1 { font-size: 1.35rem; margin: 0 0 4px; }
+    .sub { font-size: 0.85rem; color: #b7c2ff; margin-bottom: 18px; }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      color: #fff;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    button:disabled { opacity: 0.4; cursor: default; box-shadow: none; }
+
+    #startBtn {
+      background: linear-gradient(120deg, #4f9bff, #9b6bff);
+      box-shadow: 0 10px 24px rgba(79, 155, 255, 0.45);
+    }
+    #stopBtn {
+      background: linear-gradient(120deg, #ff4f6a, #c0392b);
+      box-shadow: 0 10px 24px rgba(255, 79, 106, 0.4);
+      display: none;
+    }
+
+    .status { margin-top: 14px; font-size: 0.9rem; color: #cdd3ff; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      border-radius: 999px; padding: 4px 10px;
+      background: rgba(0, 0, 0, 0.2); font-size: 0.8rem;
+      margin-top: 10px; color: #b6ffda;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #2aff9b; box-shadow: 0 0 8px rgba(42, 255, 155, 0.7);
+    }
+    .log {
+      border-radius: 12px; background: rgba(0, 0, 0, 0.3);
+      padding: 10px 12px; margin-top: 14px;
+      max-height: 220px; overflow-y: auto; font-size: 0.8rem;
+    }
+    .log strong { color: #ffe48a; }
+    .hint { margin-top: 10px; font-size: 0.78rem; color: #8590c9; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Bank Voice Agent (සිංහල / English)</h1>
+    <div class="sub">
+      Click <b>Start agent</b>. The assistant will speak first, then listen and reply automatically.
+    </div>
+
+    <div class="btn-row">
+      <button id="startBtn">▶ Start agent</button>
+      <button id="stopBtn">■ End conversation</button>
+    </div>
+
+    <div class="status" id="statusText">Idle. Mic not started yet.</div>
+
+    <div class="pill" id="micIndicator" style="display:none;">
+      <div class="dot"></div> Listening…
+    </div>
+
+    <div class="log" id="log"></div>
+
+    <div class="hint">
+      Tip: Speak Sinhala or English. You can interrupt the agent at any time — just start talking.
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

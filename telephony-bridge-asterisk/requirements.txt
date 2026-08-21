@@ -1,0 +1,12 @@
+python-dotenv
+
+# pulled in transitively via pipeline.py's import of backend/ code, listed
+# explicitly here so `pip install -r requirements.txt` in a fresh venv for
+# THIS service is enough on its own:
+openai
+google-cloud-speech
+google-cloud-texttospeech
+numpy
+
+# Also required on the OS, not via pip (deploy.sh installs it):
+#   apt install ffmpeg   (audio transcoding in pipeline.synthesize_reply_wav)

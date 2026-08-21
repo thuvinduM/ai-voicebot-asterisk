@@ -1,0 +1,17 @@
+# Secrets
+.env
+*.env
+!.env.example
+service-account.json
+service-account*.json
+*-key.json
+*credentials*.json
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# OS
+.DS_Store

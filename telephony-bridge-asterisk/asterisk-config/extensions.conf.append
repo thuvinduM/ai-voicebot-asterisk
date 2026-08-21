@@ -1,0 +1,10 @@
+; Append to /etc/asterisk/extensions.conf (deploy.sh does this for you).
+; 8500 = the extension callers dial to reach the bot — must match the
+; Route Pattern you create in CUCM Call Routing.
+
+[from-cucm-trunk]
+exten => 8500,1,NoOp(AI Voicebot call from ${CALLERID(all)})
+ same => n,Answer()
+ same => n,Set(CALLUUID=${SHELL(uuidgen | tr -d '\n')})
+ same => n,AudioSocket(${CALLUUID},127.0.0.1:8090)
+ same => n,Hangup()
