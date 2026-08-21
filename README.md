@@ -1,4 +1,4 @@
-# AI Voicebot — Cisco CUCM + Asterisk + AudioSocket + RAG
+# AI Voicebot - Cisco CUCM + Asterisk + AudioSocket + RAG
 
 A multilingual AI voicebot that connects a Cisco CUCM telephony environment to an AI conversational backend through Asterisk and AudioSocket.
 
